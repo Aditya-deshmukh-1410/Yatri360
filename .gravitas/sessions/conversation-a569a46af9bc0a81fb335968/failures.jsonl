@@ -1,6 +1,0 @@
-{"tool": "read_file", "input_summary": {"Path": "c:\\projects\\Yatra360\\package.json"}, "fingerprint": "6cbe55f3802d5575", "error": "", "timestamp": "2026-12-21T09:03:24.309213+00:00"}
-{"tool": "read_file", "input_summary": {"Path": "c:\\projects\\Yatra360\\README.md"}, "fingerprint": "51d84d2b862e6a09", "error": "", "timestamp": "2026-12-21T09:03:24.848223+00:00"}
-{"tool": "read_file", "input_summary": {"Path": "c:\\projects\\Yatra360\\client\\vite.config.ts"}, "fingerprint": "81b22ec4a49d3466", "error": "", "timestamp": "2026-12-21T09:03:30.835718+00:00"}
-{"tool": "read_file", "input_summary": {"Path": "C:\\Users\\ADMIN\\.gemini\\config\\plugins\\gravitas-native\\README.md"}, "fingerprint": "bbe228846d7df554", "error": "", "timestamp": "2026-12-21T09:04:10.916858+00:00"}
-{"tool": "read_file", "input_summary": {"Path": "c:\\projects\\Yatra360\\.gravitas\\state.json"}, "fingerprint": "28e4ebb8c6bcdf16", "error": "", "timestamp": "2026-12-21T09:04:11.106123+00:00"}
-{"tool": "read_file", "input_summary": {"Path": "C:\\Users\\ADMIN\\.gemini\\config\\plugins\\gravitas-native\\hooks\\hooks.json"}, "fingerprint": "3f1c7e30425a109e", "error": "", "timestamp": "2026-12-21T09:04:19.103250+00:00"}
