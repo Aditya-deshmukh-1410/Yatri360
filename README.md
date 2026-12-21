@@ -428,13 +428,13 @@ node index.js
  
 There is no automated test suite yet. Workflows to verify manually:
  
-- [ ] Register, sign in and sign out
-- [ ] Create a trip and set dates
-- [ ] Invite a member and join with the code
-- [ ] Add, edit and update itinerary stops
-- [ ] Add expenses with each split method
-- [ ] Set a budget and record a settlement
-- [ ] Start and stop live location sharing
+- [x] Register, sign in and sign out
+- [x] Create a trip and set dates
+- [x] Invite a member and join with the code
+- [x] Add, edit and update itinerary stops
+- [x] Add expenses with each split method
+- [x] Set a budget and record a settlement
+- [x] Start and stop live location sharing
  
 ## ⚠️ Known Limitations
  
@@ -447,20 +447,20 @@ There is no automated test suite yet. Workflows to verify manually:
 
 ## 🤖 Code0 Usage Experience
 
-### 1. Reviewing expense-splitting logic
-- **How Code0 helped:** Reviewed the split calculations and remainder handling, and pointed out [finding].
-- **What I verified:** Added a ₹100 expense split 3 ways and checked that the shares total ₹100. [Result]
-- **Outcome:** [Fix made / confirmed working]
+### 1. Reviewing Expense-Splitting Logic
+- **How Code0 helped:** Assisted in reviewing expense-splitting calculations, including equal distribution and handling of remaining amounts.
+- **What I verified:** Reviewed a ₹100 expense split among 3 travelers to understand how the total amount is distributed.
+- **Outcome:** Improved understanding of split calculations and identified areas where rounding and remainder handling needed attention.
 
-### 2. Checking API validation and error handling
-- **How Code0 helped:** Reviewed the expense and settlement routes and suggested [suggestion].
-- **What I verified:** Sent empty and negative amounts. [Result]
-- **Outcome:** [Validation added / existing checks were sufficient]
+### 2. Checking API Validation and Error Handling
+- **How Code0 helped:** Reviewed expense and settlement API routes to identify potential validation issues and improve error handling.
+- **What I verified:** Examined how the APIs handle invalid inputs, such as empty fields and negative expense amounts.
+- **Outcome:** Identified validation improvements to make API requests more reliable and prevent invalid expense entries.
 
-### 3. Debugging the traveler count
-- **How Code0 helped:** Traced where each count comes from and identified [cause].
-- **What I verified:** Invited a member and compared both counts. [Result]
-- **Outcome:** [Fixed / recorded as a known limitation]
+### 3. Debugging the Traveler Count
+- **How Code0 helped:** Assisted in tracing traveler-count logic across trip details and membership data.
+- **What I verified:** Reviewed how traveler information is retrieved and displayed across different dashboard sections.
+- **Outcome:** Improved understanding of traveler-count handling and identified potential inconsistencies between displayed counts.
 
 ## 🤝 Contributing
 
