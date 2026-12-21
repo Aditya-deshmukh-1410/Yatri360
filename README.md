@@ -1,70 +1,298 @@
-# Yatra360
+# Yatra360 🌍
 
-Yatra360 is a full-stack group travel planning and expense-splitting web application built with React, Vite, Express, and MongoDB. It helps travelers organize multi-destination trips, plan day-by-day itineraries, track shared budgets and expenses in paise, share live locations on an interactive map, and collaborate via invite codes.
+<div align="center">
 
-## Features
+### *Plan Together. Travel Smarter. Split Expenses Fairly.*
 
-- **Authentication & Sessions**
-  - Email/password registration and login using Argon2id password hashing and rate-limited endpoints (`server/routes/auth.js`).
-  - Optional Google Sign-In via OAuth 2.0 with PKCE.
-  - HTTP-only cookie sessions (`yatra360.sid`) persisted in MongoDB via `connect-mongo`.
-- **Trip Management & Role-Based Sharing**
-  - Create trips with one or more destinations, manage trip dates (`YYYY-MM-DD`), and add trip members.
-  - Generate single-use, 24-hour expiring invite codes (stored as SHA-256 hashes) so others can join as `viewer`s while the creator retains `owner` write permissions.
-- **Day-by-Day Itinerary**
-  - Add, edit, and track itinerary stops by day number, place, 24-hour `HH:MM` start/end times, and status (`planned`, `visited`, `skipped`).
-  - Idempotent stop creation (`requestId`) and optimistic concurrency control (`expectedVersion`) on updates.
-- **Group Expense Splitting, Settlements & Budget**
-  - Record expenses in whole **paise** across categories (`travel`, `stay`, `food`, `activities`, `other`).
-  - Supports `equal`, `custom`, `percentage`, and `shares` split methods using exact `BigInt` remainder allocation.
-  - Soft-delete expenses, record member-to-member settlements, and monitor trip budget status (`unset`, `under`, `at-limit`, `over`).
-- **Live Location Sharing**
-  - Opt-in live location sharing rendered on a Leaflet map (`client/src/components/TripMap.jsx`).
-  - Coordinates are stored with a 90-second MongoDB TTL index (`TripLocation`) and ordered by sequence number.
-- **Local Workspace Tools & Theme**
-  - Per-trip notes (`yatra360:notes:<tripId>`), packing checklists (`yatra360:packing:<tripId>`), and light/dark theme preference (`yatra360-theme`) stored in browser `localStorage`.
+A full-stack group travel planning and expense-splitting platform built with React, Vite, Express, and MongoDB. Organize multi-destination trips, create day-by-day itineraries, manage shared budgets, split expenses accurately, track settlements, and share live locations — all in one collaborative workspace.
 
-## Tech Stack
+<br/>
 
-| Layer | Technologies |
-| --- | --- |
-| **Frontend** | React 19, Vite 8, Tailwind CSS v4, Motion, Lucide React, Leaflet, Radix UI / shadcn, `oxlint` |
-| **Backend** | Node.js (CommonJS), Express 5, Mongoose 9, MongoDB, `express-session`, `connect-mongo`, `argon2`, `google-auth-library`, `express-rate-limit` |
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-5-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Database-47A248?logo=mongodb&logoColor=white)
 
-## Project Structure
+![Stars](https://img.shields.io/github/stars/Aditya-deshmukh-1410/Yatri360?style=for-the-badge&logo=github)
+![Forks](https://img.shields.io/github/forks/Aditya-deshmukh-1410/Yatri360?style=for-the-badge&logo=github)
+![Last Commit](https://img.shields.io/github/last-commit/Aditya-deshmukh-1410/Yatri360?style=for-the-badge&logo=github)
+![Contributors](https://img.shields.io/github/contributors/Aditya-deshmukh-1410/Yatri360?style=for-the-badge&logo=github)
+
+</div>
+
+---
+
+<div align="center">
+
+**Create Trip** → **Invite Members** → **Plan Itinerary** → **Track Expenses** → **Split Costs** → **Settle Payments**
+
+</div>
+
+---
+
+## 🌍 What is Yatra360?
+
+Planning a group trip involves coordinating destinations, organizing activities, tracking shared expenses, and managing payments between travelers.
+
+Yatra360 brings these activities together in one platform.
+
+It allows users to create multi-destination trips, collaborate through invitation codes, organize day-by-day itineraries, record shared expenses, calculate individual contributions, track settlements, and optionally share live locations through an interactive map.
+
+## 🚀 Features
+
+| Module | What it does |
+|---|---|
+| **Authentication & Sessions** | Email/password registration and login using Argon2id password hashing, rate-limited endpoints, HTTP-only cookie sessions and optional Google Sign-In. |
+| **Trip Management** | Create trips with multiple destinations, manage travel dates, and organize trip members. |
+| **Role-Based Sharing** | Generate single-use, 24-hour expiring invitation codes. Joined members receive `viewer` permissions while trip creators retain `owner` write permissions. |
+| **Day-by-Day Itinerary** | Create, edit and track itinerary stops using day numbers, locations, 24-hour timings and visit statuses. |
+| **Expense Management** | Record shared expenses in whole paise across travel, stay, food, activities and other categories. |
+| **Expense Splitting** | Support equal, custom, percentage and shares-based splits using exact `BigInt` remainder allocation. |
+| **Budget Tracking** | Monitor trip budgets with `unset`, `under`, `at-limit` and `over` statuses. |
+| **Settlements** | Record member-to-member repayments and track outstanding balances. |
+| **Live Location Sharing** | Opt-in location sharing displayed on an interactive Leaflet map, with MongoDB TTL-based expiration. |
+| **Trip Notes** | Maintain trip-specific notes using browser `localStorage`. |
+| **Packing Checklist** | Manage packing items separately for each trip. |
+| **Theme Preferences** | Save light and dark theme preferences in browser `localStorage`. |
+
+## 💡 The Real-World Problem It Solves
+
+Group trips often involve multiple people coordinating travel plans and sharing expenses. Managing everything through separate chats, spreadsheets and manual calculations can become confusing.
+
+| Problem | How Yatra360 solves it |
+|---|---|
+| Trip information is scattered across chats | Provides a shared trip workspace. |
+| Difficult to coordinate multiple destinations | Supports multi-destination trip planning. |
+| Daily activities are difficult to organize | Provides day-by-day itinerary management. |
+| Confusion about who paid for what | Maintains shared expense records. |
+| Manual expense calculations can be inaccurate | Supports multiple splitting methods with precise paise calculations. |
+| Outstanding payments are difficult to track | Provides member-to-member settlement tracking. |
+| Travelers need better coordination | Provides optional live location sharing. |
+| Packing and personal notes are easily forgotten | Provides trip-specific notes and packing checklists. |
+
+---
+
+## 🧭 How It Works
+
+<details>
+<summary><b>1. Create a Trip</b></summary>
+
+Create a trip with its name, travel dates and one or more destinations.
+</details>
+
+<details>
+<summary><b>2. Invite Members</b></summary>
+
+Generate an invitation code that allows other travelers to join the trip as viewers.
+</details>
+
+<details>
+<summary><b>3. Plan the Itinerary</b></summary>
+
+Organize destinations and activities by day, with timings and visit statuses.
+</details>
+
+<details>
+<summary><b>4. Record Shared Expenses</b></summary>
+
+Add expenses, select participating members and choose an appropriate splitting method.
+</details>
+
+<details>
+<summary><b>5. Track Settlements</b></summary>
+
+Record repayments between members and monitor outstanding balances.
+</details>
+
+<details>
+<summary><b>6. Share Live Locations</b></summary>
+
+Opt in to location sharing and view participating travelers on an interactive map.
+</details>
+
+---
+
+## 💰 Expense Splitting
+
+Yatra360 supports four expense-splitting methods:
+
+| Method | Description |
+|---|---|
+| **Equal Split** | Divides the expense equally among selected members. |
+| **Custom Split** | Allows individual members to have specific amounts. |
+| **Percentage Split** | Divides the expense using percentage allocations. |
+| **Shares Split** | Calculates amounts according to assigned shares. |
+
+**Expense categories:**
+
+- Travel
+- Stay
+- Food
+- Activities
+- Other
+
+**Precision and accuracy:**
+
+- Expenses are recorded in whole paise.
+- `BigInt` is used for exact remainder allocation.
+- This avoids floating-point precision issues during expense distribution.
+- Expenses support soft deletion.
+
+**Budget statuses:**
+
+`unset` · `under` · `at-limit` · `over`
+
+---
+
+## 📍 Live Location Sharing
+
+Yatra360 includes optional live location sharing through an interactive Leaflet map.
+
+- Members can opt in to location sharing.
+- Shared coordinates are displayed on the trip map.
+- Location records use a MongoDB TTL index of 90 seconds.
+- Location updates are ordered using sequence numbers.
+
+Location sharing is optional.
+
+---
+
+## 🔐 Authentication & Security
+
+Yatra360 implements the following authentication and data-handling mechanisms:
+
+- Argon2id password hashing.
+- Rate-limited authentication endpoints.
+- HTTP-only session cookies (`yatra360.sid`).
+- MongoDB-backed session persistence using `connect-mongo`.
+- Single-use invitation codes stored as SHA-256 hashes.
+- Invitation codes expire after 24 hours.
+- Optional Google OAuth 2.0 with PKCE.
+- Automatic expiration of live-location records using MongoDB TTL indexes.
+
+---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+
+- React 19
+- Vite 8
+- Tailwind CSS v4
+- Motion
+- Lucide React
+- Leaflet
+- Radix UI / shadcn
+- oxlint
+
+**Backend**
+
+- Node.js (CommonJS)
+- Express.js 5
+- Mongoose 9
+- Express Session
+- Connect Mongo
+- Argon2
+- Google Auth Library
+- Express Rate Limit
+
+**Database**
+
+- MongoDB
+- Mongoose schemas and models
+- MongoDB TTL indexes
+
+**Architecture**
+
+- Full-stack MERN architecture
+- RESTful APIs using Express.js
+- Session-based authentication
+- MongoDB-backed session persistence
+- Modular frontend and backend structure
+
+---
+
+## 🏗️ Project Structure
 
 ```text
 Yatra360/
-├── client/                     # React + Vite frontend
+│
+├── client/                         # React + Vite frontend
 │   ├── index.html
 │   ├── package.json
-│   ├── vite.config.js          # Proxies /api to http://localhost:10000
+│   ├── vite.config.js              # API proxy configuration
+│   │
 │   └── src/
-│       ├── main.jsx            # Theme initialization & AuthGate wrapper
-│       ├── App.jsx             # Main workspace (Overview, Itinerary, Expenses, Tracking, Checklist)
-│       ├── components/         # UI & feature components (AuthGate, TripMap, TripExpenses, etc.)
-│       └── lib/                # Balance calculation & location-sharing hooks
-└── server/                     # Express + Mongoose backend
-    ├── index.js                # Express app, session setup, trip routes, production static serving
-    ├── package.json
-    ├── models/                 # Mongoose schemas (User, Trip, Expense, Settlement, ItineraryStop, TripLocation)
-    └── routes/                 # API routers (auth, budget, expenses, itinerary, locations, settlements)
+│       ├── main.jsx                # Theme initialization & AuthGate
+│       ├── App.jsx                 # Main application workspace
+│       │
+│       ├── components/             # UI and feature components
+│       │   ├── AuthGate
+│       │   ├── TripMap
+│       │   ├── TripExpenses
+│       │   └── ...
+│       │
+│       └── lib/                    # Shared utilities and hooks
+│
+├── server/                         # Express + Mongoose backend
+│   ├── index.js                    # Express app and server setup
+│   ├── package.json
+│   │
+│   ├── models/                     # MongoDB schemas
+│   │   ├── User
+│   │   ├── Trip
+│   │   ├── Expense
+│   │   ├── Settlement
+│   │   ├── ItineraryStop
+│   │   └── TripLocation
+│   │
+│   └── routes/                     # API route handlers
+│       ├── auth.js
+│       ├── budget.js
+│       ├── expenses.js
+│       ├── itinerary.js
+│       ├── locations.js
+│       └── settlements.js
+│
+└── README.md
 ```
 
-## Getting Started
+**Request flow:**
+
+Frontend (React) → Express REST API → Authentication & Session Middleware → Route Handlers → Mongoose Models → MongoDB
+
+---
+
+## ⚙️ Getting Started
 
 ### Prerequisites
 
+Make sure you have installed:
+
 - Node.js
-- MongoDB instance (local or hosted)
+- MongoDB (local or hosted)
+- npm
+- Git
 
-### 1. Configure the Server
+### 1. Clone the Repository
 
-Create `server/.env` with the required environment variables:
+```bash
+git clone https://github.com/Aditya-deshmukh-1410/Yatri360.git
+
+cd Yatri360
+```
+
+### 2. Configure the Server
+
+Create a `.env` file inside the `server/` directory.
 
 ```env
 MONGODB_URI=mongodb://localhost:27017/yatra360
+
 SESSION_SECRET=replace-with-a-random-string-of-at-least-32-bytes
+
 PORT=10000
 NODE_ENV=development
 
@@ -72,54 +300,149 @@ NODE_ENV=development
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
 GOOGLE_REDIRECT_URI=http://localhost:10000/api/auth/google/callback
+
 FRONTEND_URL=http://localhost:5173
 ```
 
-> **Note:** `SESSION_SECRET` must be at least 32 UTF-8 bytes, and `MONGODB_URI` is required on startup (`server/index.js`). In production (`NODE_ENV=production`), `server/index.js` serves the built `client/dist` bundle directly.
+**Important:**
 
-### 2. Install Dependencies
+- `MONGODB_URI` is required on startup.
+- `SESSION_SECRET` must contain at least 32 UTF-8 bytes.
+- Google OAuth variables are required only when using Google Sign-In.
+- Never commit your actual `.env` file or credentials.
+- In production (`NODE_ENV=production`), the backend serves the built `client/dist` bundle directly.
 
-Install dependencies separately in `server/` and `client/`:
+### 3. Install Dependencies
+
+Install backend dependencies:
 
 ```bash
-cd server && npm install
-cd ../client && npm install
+cd server
+npm install
 ```
 
-### 3. Run in Development
+Install frontend dependencies:
 
-Start the backend server (listens on `PORT`, defaulting to `10000` in `server/index.js`):
+```bash
+cd ../client
+npm install
+```
+
+### 4. Run the Backend
+
+Open a terminal:
 
 ```bash
 cd server
 node index.js
 ```
 
-Start the Vite dev server (proxies `/api` requests to `http://localhost:10000` per `client/vite.config.js`):
+The backend listens on:
+
+```text
+http://localhost:10000
+```
+
+### 5. Run the Frontend
+
+Open another terminal:
 
 ```bash
 cd client
 npm run dev
 ```
 
-### Available Client Scripts
+The frontend runs at:
 
-From `client/package.json`:
+```text
+http://localhost:5173
+```
 
-- `npm run dev` — Start Vite development server
-- `npm run build` — Build production bundle into `client/dist`
-- `npm run lint` — Run `oxlint`
-- `npm run preview` — Preview the production build
+The Vite development server proxies `/api` requests to `http://localhost:10000`.
 
-## API Overview
+---
+
+## 📜 Available Scripts
+
+Run these commands inside `client/`:
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Build the production bundle into `client/dist`. |
+| `npm run lint` | Run oxlint. |
+| `npm run preview` | Preview the production build. |
+
+**Backend startup:**
+
+```bash
+cd server
+node index.js
+```
+
+---
+
+## 🔌 API Overview
 
 | Prefix / Endpoint | Purpose |
-| --- | --- |
-| `GET /api/health` | Database connectivity health check |
-| `/api/auth` | Register, login, logout, current session (`/me`), Google OAuth (`/google`, `/google/callback`) |
-| `/api/trips` | List/create trips, join via invite (`/join`), dates, invites, members |
-| `/api/trips/:tripId/budget` | Get or update trip budget |
-| `/api/trips/:tripId/expenses` | List, create, and soft-delete trip expenses |
-| `/api/trips/:tripId/settlements` | List and record member repayments |
-| `/api/trips/:tripId/itinerary` | List, create, edit, and update status of itinerary stops |
-| `/api/trips/:tripId/locations` | Start, update, fetch, and stop live location sharing |
+|---|---|
+| `GET /api/health` | Database connectivity health check. |
+| `/api/auth` | Register, login, logout, current session (`/me`) and Google OAuth. |
+| `/api/trips` | List/create trips, join via invite (`/join`), manage dates, invitations and members. |
+| `/api/trips/:tripId/budget` | Retrieve or update trip budget. |
+| `/api/trips/:tripId/expenses` | List, create and soft-delete trip expenses. |
+| `/api/trips/:tripId/settlements` | List and record member repayments. |
+| `/api/trips/:tripId/itinerary` | List, create, edit and update itinerary stop statuses. |
+| `/api/trips/:tripId/locations` | Start, update, fetch and stop live location sharing. |
+
+---
+
+## 🖼️ Screenshots
+
+Add your actual application screenshots to a project folder such as `client/public/screenshots/` and link them here.
+
+Suggested sections:
+
+1. Landing Page
+2. Authentication
+3. Trip Dashboard
+4. Trip Creation
+5. Day-wise Itinerary
+6. Expense Management
+7. Expense Splitting
+8. Budget Tracking
+9. Settlements
+10. Live Location Map
+11. Packing Checklist
+
+---
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome!
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Open a pull request.
+
+---
+
+## 📄 License
+
+Add a `LICENSE` file to the repository before distributing the project. MIT is one option if you want to permit reuse under its terms.
+
+---
+
+<div align="center">
+
+### 🌍 Yatra360
+
+**Plan Together. Travel Smarter. Split Expenses Fairly.**
+
+Built with ❤️ using the MERN stack.
+
+[View Repository](https://github.com/Aditya-deshmukh-1410/Yatri360)
+
+</div>
