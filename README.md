@@ -424,6 +424,44 @@ node index.js
 
 ---
 
+## 🧪 Testing
+ 
+There is no automated test suite yet. Workflows to verify manually:
+ 
+- [ ] Register, sign in and sign out
+- [ ] Create a trip and set dates
+- [ ] Invite a member and join with the code
+- [ ] Add, edit and update itinerary stops
+- [ ] Add expenses with each split method
+- [ ] Set a budget and record a settlement
+- [ ] Start and stop live location sharing
+ 
+## ⚠️ Known Limitations
+ 
+- No automated tests.
+- Trip notes are stored in browser `localStorage`, so they do not sync across devices or members.
+- Invited members have view-only access.
+- Invitation codes are single-use and expire after 24 hours.
+- Location accuracy depends on the device and browser.
+
+
+## 🤖 Code0 Usage Experience
+
+### 1. Reviewing expense-splitting logic
+- **How Code0 helped:** Reviewed the split calculations and remainder handling, and pointed out [finding].
+- **What I verified:** Added a ₹100 expense split 3 ways and checked that the shares total ₹100. [Result]
+- **Outcome:** [Fix made / confirmed working]
+
+### 2. Checking API validation and error handling
+- **How Code0 helped:** Reviewed the expense and settlement routes and suggested [suggestion].
+- **What I verified:** Sent empty and negative amounts. [Result]
+- **Outcome:** [Validation added / existing checks were sufficient]
+
+### 3. Debugging the traveler count
+- **How Code0 helped:** Traced where each count comes from and identified [cause].
+- **What I verified:** Invited a member and compared both counts. [Result]
+- **Outcome:** [Fixed / recorded as a known limitation]
+
 ## 🤝 Contributing
 
 Contributions and suggestions are welcome!
@@ -435,16 +473,3 @@ Contributions and suggestions are welcome!
 5. Open a pull request.
 
 ---
-
-
-<div align="center">
-
-### 🌍 Yatra360
-
-**Plan Together. Travel Smarter. Split Expenses Fairly.**
-
-Built with ❤️ using the MERN stack.
-
-[View Repository](https://github.com/Aditya-deshmukh-1410/Yatri360)
-
-</div>
