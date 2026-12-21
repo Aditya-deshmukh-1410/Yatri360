@@ -2,7 +2,7 @@
 
 <div align="center">
   
-<img src="logo2-indigo.svg" alt="Yatri360 Logo" width="100" />
+<img src="logo2.svg" alt="Yatri360 Logo" width="100" />
 
 ### *Plan Together. Travel Smarter. Split Expenses Fairly.*
 
