@@ -401,21 +401,26 @@ node index.js
 
 ## 🖼️ Screenshots
 
-Add your actual application screenshots to a project folder such as `client/public/screenshots/` and link them here.
+### 1. Sign Up
+![Sign up](images/Yatra360%20Jaipur%20Signup%20Experience.png)
 
-Suggested sections:
+### 2. Sign In
+![Sign in](images/Yatra360%20Hawa%20Mahal%20Sign-In.png)
 
-1. Landing Page
-2. Authentication
-3. Trip Dashboard
-4. Trip Creation
-5. Day-wise Itinerary
-6. Expense Management
-7. Expense Splitting
-8. Budget Tracking
-9. Settlements
-10. Live Location Map
-11. Packing Checklist
+### 3. Trip Dashboard and Budget
+![Trip dashboard](images/Yatra360%20Kerala%20Escape%20Dashboard.png)
+
+### 4. Invite a Traveler
+![Invite code](images/Yatra360%20invite.png)
+
+### 5. Join a Trip
+![Join a trip](images/Yatra360%20join.png)
+
+### 6. Day-wise Itinerary
+![Itinerary](images/Yatra360%20Kerala%20Itinerary%20Dashboard.png)
+
+### 7. Live Location Map
+![Live location map](images/Yatra360%20Kerala%20Trip%20Map.png)
 
 ---
 
@@ -431,11 +436,6 @@ Contributions and suggestions are welcome!
 
 ---
 
-## 📄 License
-
-Add a `LICENSE` file to the repository before distributing the project. MIT is one option if you want to permit reuse under its terms.
-
----
 
 <div align="center">
 
